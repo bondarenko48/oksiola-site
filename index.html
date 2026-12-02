@@ -1592,6 +1592,31 @@
         width: 100%;
         height: auto;
       }
+      .ftr-copy {
+        background: #e5cccd;
+        text-align: center;
+        padding: clamp(6px, 1.2vw, 14px) 16px clamp(14px, 2.6vw, 30px);
+        line-height: 1.4;
+      }
+      .ftr-orn {
+        display: block;
+        width: clamp(64px, 9vw, 108px);
+        height: auto;
+        margin: 0 auto clamp(4px, 0.8vw, 10px);
+      }
+      .ftr-copy p {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(0.86rem, 1.45vw, 1.1rem);
+        color: #3e2827;
+        letter-spacing: 0.01em;
+      }
+      @media (max-width: 600px) {
+        /* keep the line clear of the floating contact button */
+        .ftr-copy {
+          padding-left: 68px;
+          padding-right: 68px;
+        }
+      }
 
       /* ============================================================
          RESPONSIVE
@@ -1753,6 +1778,17 @@
         .wrap {
           padding: 0 12px;
         }
+      }
+      /* phones: one column, long UA headings ("Індивідуальний Підхід") don't fit two */
+      @media (max-width: 480px) {
+        .adv-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+      }
+      .adv-item {
+        min-width: 0;
+        overflow-wrap: break-word;
       }
 
       /* ── nav dropdown ── */
@@ -1956,6 +1992,86 @@
         }
         .fab-btn::after {
           display: none;
+        }
+      }
+
+      /* Mobile: one toggle button, contacts unfold above it */
+      .fab-toggle {
+        display: none;
+      }
+      @media (max-width: 600px) {
+        .fab-stack {
+          right: 12px;
+          bottom: 16px;
+        }
+        .fab-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          width: 52px;
+          height: 52px;
+          border: 0;
+          border-radius: 50%;
+          padding: 0;
+          cursor: pointer;
+          color: #fff;
+          background: linear-gradient(148deg, #f2b0da 0%, #d875c0 50%, #c865b5 100%);
+          box-shadow:
+            0 6px 22px rgba(200, 101, 181, 0.42),
+            inset 0 1px 0 rgba(255, 255, 255, 0.45);
+          -webkit-tap-highlight-color: transparent;
+        }
+        .fab-toggle svg {
+          position: absolute;
+          width: 24px;
+          height: 24px;
+          transition:
+            opacity 0.2s ease,
+            transform 0.25s ease;
+        }
+        .fab-toggle .fab-ic-close {
+          opacity: 0;
+          transform: rotate(-90deg);
+        }
+        .fab-stack.open .fab-toggle .fab-ic-open {
+          opacity: 0;
+          transform: rotate(90deg);
+        }
+        .fab-stack.open .fab-toggle .fab-ic-close {
+          opacity: 1;
+          transform: none;
+        }
+        .fab-stack .fab-btn {
+          width: 46px;
+          height: 46px;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(14px) scale(0.8);
+          transition:
+            opacity 0.2s ease,
+            transform 0.24s ease,
+            visibility 0s linear 0.24s;
+        }
+        .fab-stack.open .fab-btn {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: none;
+          transition:
+            opacity 0.2s ease,
+            transform 0.24s ease,
+            visibility 0s;
+        }
+        .fab-stack.open .fab-btn:nth-child(3) {
+          transition-delay: 0.03s;
+        }
+        .fab-stack.open .fab-btn:nth-child(2) {
+          transition-delay: 0.06s;
+        }
+        .fab-stack.open .fab-btn:nth-child(1) {
+          transition-delay: 0.09s;
         }
       }
 
@@ -2685,7 +2801,7 @@
                         <path
                           d="M4 12v5c0 1.66 3.58 3 8 3s8-1.34 8-3v-5"
                         /></svg></span
-                    >Maki&#x17C;a&#x17C; &amp; Brwi</a
+                    >Makija&#x17C; &amp; Brwi</a
                   >
                 </li>
                 <li>
@@ -2787,7 +2903,7 @@
           <a
             href="makeup-brwi/makeup.html"
             style="padding-left: 44px; opacity: 0.85"
-            >Maki&#x17C;a&#x17C; &amp; Brwi</a
+            >Makija&#x17C; &amp; Brwi</a
           >
         </li>
         <li>
@@ -2925,9 +3041,9 @@
             <div class="srv-thumb">
               <img src="images/brwi.webp" alt="Makijaż i brwi" loading="lazy" />
             </div>
-            <h3 data-i18n="sv5.t">Maki&#x17C;a&#x17C; &amp; Brwi</h3>
+            <h3 data-i18n="sv5.t">Makija&#x17C; &amp; Brwi</h3>
             <p data-i18n="sv5.d">
-              Maki&#x17C;a&#x17C; dzienny, wieczorowy i &#x15B;lubny.
+              Makija&#x17C; dzienny, wieczorowy i &#x15B;lubny.
               Stylizacja, laminacja i henna brwi &#x2014; podkre&#x15B;l swoje
               pi&#x119;kno profesjonalnym dotykiem.
             </p>
@@ -3407,39 +3523,39 @@
           <div id="pr-mn" class="pr-pnl act">
             <div class="pr-list">
               <div class="pr-row">
-                <span class="pr-name" data-i18n="mn1">Manicure klasyczny</span
-                ><span class="pr-val">od 80 zł</span>
+                <span class="pr-name" data-i18n="mn1">Manicure klasyczny</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;80&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="mn2">Manicure hybrydowy</span
-                ><span class="pr-val">od 120 zł</span>
+                <span class="pr-name" data-i18n="mn2">Manicure hybrydowy</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;120&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="mn3"
-                  >Manicure z żelem (builder)</span
-                ><span class="pr-val">od 140 zł</span>
+                  >Manicure z żelem (builder)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;140&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="mn4">Uzupełnienie hybrydy</span
-                ><span class="pr-val">od 180 zł</span>
+                <span class="pr-name" data-i18n="mn4">Uzupełnienie hybrydy</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;180&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="mn5"
-                  >Przedłużanie paznokci żelem</span
-                ><span class="pr-val">od 190 zł</span>
+                  >Przedłużanie paznokci żelem</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;190&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="mn6">Zdobienia / nail art</span
-                ><span class="pr-val">od 20 zł</span>
+                <span class="pr-name" data-i18n="mn6">Zdobienia / nail art</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;20&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="mn7"
-                  >Zdjęcie żelu / hybrydy</span
-                ><span class="pr-val">40 zł</span>
+                  >Zdjęcie żelu / hybrydy</span>
+                <span class="pr-val">40&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="mn8">Naprawa paznokcia</span
-                ><span class="pr-val">20 zł</span>
+                <span class="pr-name" data-i18n="mn8">Naprawa paznokcia</span>
+                <span class="pr-val">20&nbsp;zł</span>
               </div>
             </div>
           </div>
@@ -3448,26 +3564,26 @@
           <div id="pr-pd" class="pr-pnl">
             <div class="pr-list">
               <div class="pr-row">
-                <span class="pr-name" data-i18n="pd1">Pedicure klasyczny</span
-                ><span class="pr-val">od 130zł</span>
+                <span class="pr-name" data-i18n="pd1">Pedicure klasyczny</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;130&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="pd2">Pedicure hybrydowy</span
-                ><span class="pr-val">od 150 zł</span>
+                <span class="pr-name" data-i18n="pd2">Pedicure hybrydowy</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;150&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="pd3">Pedicure SPA</span
-                ><span class="pr-val">od 180 zł</span>
+                <span class="pr-name" data-i18n="pd3">Pedicure SPA</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;180&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="pd4"
-                  >Uzupełnienie hybrydy (pedicure)</span
-                ><span class="pr-val">od 120 zł</span>
+                  >Uzupełnienie hybrydy (pedicure)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;120&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="pd5"
-                  >Zdjęcie żelu / hybrydy</span
-                ><span class="pr-val">od 40 zł</span>
+                  >Zdjęcie żelu / hybrydy</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;40&nbsp;zł</span>
               </div>
             </div>
           </div>
@@ -3477,30 +3593,30 @@
             <div class="pr-list">
               <div class="pr-row">
                 <span class="pr-name" data-i18n="rz1"
-                  >Przedłużanie rzęs 1:1 (naturalny)</span
-                ><span class="pr-val">od 130 zł</span>
+                  >Przedłużanie rzęs 1:1 (naturalny)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;130&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="rz2">Objętość 2D–3D</span
-                ><span class="pr-val">od 180 zł</span>
+                <span class="pr-name" data-i18n="rz2">Objętość 2D–3D</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;180&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="rz3">Mega objętość</span
-                ><span class="pr-val">od 210 zł</span>
+                <span class="pr-name" data-i18n="rz3">Mega objętość</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;210&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="rz4"
-                  >Uzupełnienie (do 3 tygodni)</span
-                ><span class="pr-val">od 130 zł</span>
+                  >Uzupełnienie (do 3 tygodni)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;130&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="rz5"
-                  >Uzupełnienie (po 3 tygodniach)</span
-                ><span class="pr-val">od 150 zł</span>
+                  >Uzupełnienie (po 3 tygodniach)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;150&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="rz6">Zdjęcie rzęs</span
-                ><span class="pr-val">od 50 zł</span>
+                <span class="pr-name" data-i18n="rz6">Zdjęcie rzęs</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;50&nbsp;zł</span>
               </div>
             </div>
           </div>
@@ -3509,44 +3625,44 @@
           <div id="pr-fr" class="pr-pnl">
             <div class="pr-list">
               <div class="pr-row">
-                <span class="pr-name" data-i18n="fr1">Strzyżenie damskie</span
-                ><span class="pr-val">od 90 zł</span>
+                <span class="pr-name" data-i18n="fr1">Strzyżenie damskie</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;90&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="fr2"
-                  >Strzyżenie damskie z modelowaniem</span
-                ><span class="pr-val">od 130 zł</span>
+                  >Strzyżenie damskie z modelowaniem</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;130&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="fr3">Strzyżenie męskie</span
-                ><span class="pr-val">od 50 zł</span>
+                <span class="pr-name" data-i18n="fr3">Strzyżenie męskie</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;50&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="fr4"
-                  >Farbowanie (krótkie / długie)</span
-                ><span class="pr-val">od 170 zł</span>
+                  >Farbowanie (krótkie / długie)</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;170&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="fr5">Balayage / Ombre</span
-                ><span class="pr-val">od 280 zł</span>
+                <span class="pr-name" data-i18n="fr5">Balayage / Ombre</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;280&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="fr6"
-                  >Regeneracja intensywna</span
-                ><span class="pr-val">od 220 zł</span>
+                  >Regeneracja intensywna</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;220&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="fr7">Keratyna</span
-                ><span class="pr-val">od 320 zł</span>
+                <span class="pr-name" data-i18n="fr7">Keratyna</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;320&nbsp;zł</span>
               </div>
               <div class="pr-row">
-                <span class="pr-name" data-i18n="fr8">Regeneracja na zimno</span
-                ><span class="pr-val">od 170 zł</span>
+                <span class="pr-name" data-i18n="fr8">Regeneracja na zimno</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;170&nbsp;zł</span>
               </div>
               <div class="pr-row">
                 <span class="pr-name" data-i18n="fr9"
-                  >Modelowanie / blowout</span
-                ><span class="pr-val">od 90 zł</span>
+                  >Modelowanie / blowout</span>
+                <span class="pr-val"><span data-i18n="pr.from">od</span>&nbsp;90&nbsp;zł</span>
               </div>
             </div>
           </div>
@@ -4083,9 +4199,25 @@
     <footer id="ftr">
       <img
         class="ftr-banner"
-        src="images/2026-05-17_23-40-01-147.webp"
+        src="images/footer-banner.webp"
         alt="Oksi&amp;Ola Salon Nowogard"
+        width="1200"
+        height="499"
+        loading="lazy"
       />
+      <div class="ftr-copy">
+        <img
+          class="ftr-orn"
+          src="images/footer-ornament.webp"
+          alt=""
+          width="108"
+          height="33"
+          loading="lazy"
+        />
+        <p data-i18n="ft.r">
+          © <span class="yr">2026</span> Oksi&amp;Ola Salon Nowogard. Wszelkie prawa zastrzeżone.
+        </p>
+      </div>
     </footer>
 
     <!-- ═══════════════════════════════════════════
@@ -4291,8 +4423,9 @@
           "fm.sb": "Wyślij wiadomość",
 
           /* footer */
+          "pr.from": "od",
           "ft.r":
-            "© 2025 Oksi&amp;Ola Salon Nowogard. Wszelkie prawa zastrzeżone.",
+            "© <span class='yr'>2026</span> Oksi&amp;Ola Salon Nowogard. Wszelkie prawa zastrzeżone.",
           "ft.qrl": "Zeskanuj kod i zostaw opinię",
           "ft.qrs": "Dziękujemy za każdą opinię",
 
@@ -4495,7 +4628,8 @@
           "fm.sb": "Надіслати повідомлення",
 
           /* footer */
-          "ft.r": "© 2025 Окся&amp;Оля Салон Новогард. Усі права захищені.",
+          "pr.from": "від",
+          "ft.r": "© <span class='yr'>2026</span> Окся&amp;Оля Салон Новогард. Усі права захищені.",
           "ft.qrl": "Скануйте код і залиште відгук",
           "ft.qrs": "Дякуємо за кожен відгук",
 
@@ -4506,6 +4640,14 @@
       /* ──────────────────────────────────────────────
    setLang — applies all translations
 ────────────────────────────────────────────── */
+      function setYear() {
+        var y = String(new Date().getFullYear());
+        document.querySelectorAll(".yr").forEach(function (el) {
+          el.textContent = y;
+        });
+      }
+      setYear();
+
       function setLang(lang) {
         /* text nodes */
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -4528,6 +4670,8 @@
         document.querySelectorAll(".ls-btn").forEach(function (b) {
           b.classList.toggle("act", b.dataset.lang === lang);
         });
+        /* footer year */
+        setYear();
         /* persist */
         try {
           localStorage.setItem("oksiola-lang", lang);
@@ -4794,6 +4938,62 @@
           />
         </svg>
       </a>
+
+      <!-- Mobile toggle -->
+      <button
+        type="button"
+        class="fab-toggle"
+        aria-expanded="false"
+        aria-label="Kontakt"
+      >
+        <svg
+          class="fab-ic-open"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3C6.48 3 2 6.92 2 11.75c0 2.43 1.14 4.62 2.98 6.2L4 21.5l4.27-1.98c1.15.36 2.4.55 3.73.55 5.52 0 10-3.92 10-8.32S17.52 3 12 3zm-4 9.75a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm4 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm4 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"
+          />
+        </svg>
+        <svg
+          class="fab-ic-close"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
     </nav>
+    <script>
+      (function () {
+        var stack = document.querySelector(".fab-stack");
+        var tgl = stack && stack.querySelector(".fab-toggle");
+        if (!tgl) return;
+        function setOpen(on) {
+          stack.classList.toggle("open", on);
+          tgl.setAttribute("aria-expanded", on ? "true" : "false");
+        }
+        tgl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setOpen(!stack.classList.contains("open"));
+        });
+        stack.querySelectorAll(".fab-btn").forEach(function (a) {
+          a.addEventListener("click", function () {
+            setOpen(false);
+          });
+        });
+        document.addEventListener("click", function (e) {
+          if (!stack.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setOpen(false);
+        });
+      })();
+    </script>
   </body>
 </html>
