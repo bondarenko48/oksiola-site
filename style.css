@@ -460,10 +460,9 @@ select {
 .hero-btns {
   display: flex;
   gap: 14px;
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: wrap;
-  margin-top: -45px;
-  margin-left: 320px;
+  margin-top: -20px;
   opacity: 0;
   animation: fu 0.8s 0.8s forwards;
 }
@@ -989,78 +988,6 @@ select {
 /* ============================================================
    REVIEWS
 =========================================================== */
-.rev-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 28px;
-}
-.rev-card {
-  background: var(--white);
-  border-radius: 12px;
-  padding: 36px 30px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(201, 168, 76, 0.1);
-  position: relative;
-}
-.rev-card::before {
-  content: "\201C";
-  font-family: var(--ff-s);
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--gold);
-  opacity: 0.12;
-  position: absolute;
-  top: 14px;
-  left: 22px;
-  pointer-events: none;
-}
-.rev-stars {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 18px;
-}
-.rev-stars span {
-  color: var(--gold);
-  font-size: 0.95rem;
-}
-.rev-txt {
-  font-size: 0.94rem;
-  color: var(--text);
-  line-height: 1.82;
-  font-style: italic;
-  margin-bottom: 24px;
-  position: relative;
-  z-index: 1;
-}
-.rev-auth {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.rev-av {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dk));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--ff-s);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--white);
-}
-.rev-name {
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--dark);
-}
-.rev-date {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
 
 /* ============================================================
    CONTACT
@@ -1223,28 +1150,6 @@ select {
 /* ============================================================
    REVIEWS — empty state
 =========================================================== */
-.rev-empty {
-  text-align: center;
-  padding: 56px 40px;
-  background: var(--white);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(201, 168, 76, 0.12);
-  max-width: 580px;
-  margin: 0 auto;
-}
-.rev-empty-heart {
-  font-size: 2.4rem;
-  display: block;
-  margin-bottom: 18px;
-}
-.rev-empty p {
-  font-family: var(--ff-s);
-  font-size: 1.18rem;
-  font-style: italic;
-  color: var(--muted);
-  line-height: 1.75;
-}
 
 /* ============================================================
    PORTFOLIO — photo placeholder overlay
@@ -1752,9 +1657,6 @@ select {
     max-width: 300px;
     text-align: center;
   }
-  .rev-grid {
-    grid-template-columns: 1fr;
-  }
   .con-act-wrap {
     grid-template-columns: 1fr;
   }
@@ -2007,28 +1909,6 @@ a.srv-card:hover .srv-more {
 /* ============================================================
    REVIEW FORM
 =========================================================== */
-.rev-form-wrap {
-  margin-top: 64px;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 248, 244, 0.94),
-    rgba(252, 240, 252, 0.88)
-  );
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(220, 190, 210, 0.35);
-  border-radius: 20px;
-  padding: 48px 48px 52px;
-  box-shadow: 0 8px 40px rgba(196, 148, 182, 0.12);
-  text-align: center;
-}
-.rev-form-wrap .sh {
-  margin-bottom: 36px;
-}
-.rev-form {
-  max-width: 580px;
-  margin: 0 auto;
-  text-align: left;
-}
 .rf-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2106,9 +1986,7 @@ a.srv-card:hover .srv-more {
   min-height: 1.4em;
 }
 @media (max-width: 560px) {
-  .rev-form-wrap {
-    padding: 32px 20px 36px;
-  }
+
   .rf-row {
     grid-template-columns: 1fr;
   }

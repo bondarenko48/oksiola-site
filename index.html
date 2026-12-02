@@ -1045,105 +1045,7 @@
       /* ============================================================
          REVIEWS
       ============================================================ */
-      .rev-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 18px;
-      }
-      .rev-card {
-        background: var(--white);
-        border-radius: 12px;
-        padding: 20px 20px 18px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid rgba(201, 168, 76, 0.1);
-        position: relative;
-      }
-      .rev-card::before {
-        content: "\201C";
-        font-family: var(--ff-s);
-        font-size: 3.6rem;
-        line-height: 1;
-        color: var(--gold);
-        opacity: 0.12;
-        position: absolute;
-        top: 8px;
-        left: 16px;
-        pointer-events: none;
-      }
-      .rev-stars {
-        display: flex;
-        gap: 2px;
-        margin-bottom: 8px;
-      }
-      .rev-stars span {
-        color: var(--gold);
-        font-size: 0.85rem;
-      }
-      .rev-txt {
-        font-size: 0.865rem;
-        color: var(--text);
-        line-height: 1.62;
-        font-style: italic;
-        margin-bottom: 12px;
-        position: relative;
-        z-index: 1;
-      }
-      .rev-auth {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .rev-av {
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        background: linear-gradient(135deg, var(--gold), var(--gold-dk));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--ff-s);
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: var(--white);
-      }
-      .rev-name {
-        font-weight: 700;
-        font-size: 0.82rem;
-        color: var(--dark);
-      }
-      .rev-date {
-        font-size: 0.7rem;
-        color: var(--muted);
-        margin-top: 1px;
-      }
       /* ── carousel dots (hidden on desktop) ── */
-      .rev-dots {
-        display: none;
-        justify-content: center;
-        align-items: center;
-        gap: 7px;
-        margin-top: 20px;
-      }
-      .rev-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--beige-mid);
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        flex-shrink: 0;
-        transition:
-          background 0.35s ease,
-          width 0.35s ease,
-          border-radius 0.35s ease;
-      }
-      .rev-dot.act {
-        background: var(--gold);
-        width: 22px;
-        border-radius: 4px;
-      }
 
       /* ============================================================
          CONTACT
@@ -1306,28 +1208,6 @@
       /* ============================================================
          REVIEWS — empty state
       ============================================================ */
-      .rev-empty {
-        text-align: center;
-        padding: 56px 40px;
-        background: var(--white);
-        border-radius: 12px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid rgba(201, 168, 76, 0.12);
-        max-width: 580px;
-        margin: 0 auto;
-      }
-      .rev-empty-heart {
-        font-size: 2.4rem;
-        display: block;
-        margin-bottom: 18px;
-      }
-      .rev-empty p {
-        font-family: var(--ff-s);
-        font-size: 1.18rem;
-        font-style: italic;
-        color: var(--muted);
-        line-height: 1.75;
-      }
 
       /* ============================================================
          PORTFOLIO — photo placeholder overlay
@@ -1718,44 +1598,10 @@
       ============================================================ */
       @media (max-width: 767px) {
         /* Wrapper clips cards that slide off-screen */
-        .rev-carousel-wrap {
-          overflow: hidden;
-          width: 100%;
-          box-sizing: border-box;
-        }
         /* Explicit width: 100% so child flex-basis percentages
            resolve to wrapper width, not the expanded track width */
-        .rev-grid {
-          display: flex;
-          width: 100%;
-          gap: 0;
-          transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-          will-change: transform;
-          touch-action: pan-y;
-          user-select: none;
-          -webkit-user-select: none;
-        }
         /* Each card fills exactly the wrapper — translateX(-100%) = one slide */
-        .rev-card {
-          flex: 0 0 100%;
-          max-width: calc(100vw - 32px);
-          min-width: 0;
-          box-sizing: border-box;
-          padding: 20px 18px 18px;
-        }
         /* All carousel cards must be visible before swipe */
-        .rev-card.fi {
-          opacity: 1;
-          transform: none;
-        }
-        .rev-dots {
-          display: flex;
-          margin-top: 18px;
-          margin-bottom: 12px;
-        }
-        .rev-carousel-wrap {
-          margin-bottom: 8px;
-        }
       }
       @media (max-width: 768px) {
         #hero {
@@ -1873,9 +1719,6 @@
           width: 100%;
           max-width: 300px;
           text-align: center;
-        }
-        .rev-grid {
-          grid-template-columns: 1fr;
         }
         .con-act-wrap {
           grid-template-columns: 1fr;
@@ -2134,6 +1977,109 @@
          REVIEW FORM
       ============================================================ */
       /* ── Google Reviews CTA block ── */
+      /* Google badge row */
+      /* Heading wrapper — flex row with heart */
+      /* Decorative divider */
+      /* Body text */
+      /* Decorative outlined sparkle stars row */
+      /* Buttons — stacked full-width column */
+      /* Primary — full-width glossy pink-lilac gradient */
+      /* Secondary — large elegant glass with lilac border */
+      /* Script helper text */
+
+      /* ============================================================
+         DESKTOP HERO POLISH — depth & readability (min-width: 921px)
+      ============================================================ */
+      @media (min-width: 921px) {
+        /* location label — Salon Urody • Nowogard */
+        .hero-location {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 18px;
+          font-family: "Montserrat", var(--ff-n), sans-serif;
+          font-size: 0.62rem;
+          font-weight: 300;
+          letter-spacing: 0.5em;
+          text-transform: uppercase;
+          color: rgba(224, 191, 146, 0.94);
+          margin-top: 24px;
+          margin-bottom: 36px;
+          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
+          opacity: 0;
+          animation: fu 0.8s 0.15s forwards;
+        }
+        .hero-location::before,
+        .hero-location::after {
+          content: "";
+          flex: 0 0 44px;
+          height: 1px;
+          background: linear-gradient(
+            to var(--dir, right),
+            transparent,
+            rgba(224, 191, 146, 0.5)
+          );
+        }
+        .hero-location::before {
+          --dir: right;
+        }
+        .hero-location::after {
+          --dir: left;
+        }
+
+        /* subtitle prose — soft white lift */
+        .hero-sub {
+          color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* headline top line (Twoje piękno.) — full opacity, crisper shadow */
+        .hero-h1 span {
+          color: rgba(216, 174, 185, 1);
+          text-shadow:
+            0 0 80px rgba(255, 175, 195, 0.22),
+            0 1px 8px rgba(0, 0, 0, 0.38);
+        }
+
+        /* headline bottom line (Nasza pasja.) — cinematic warm glow */
+        .hero-h1 em {
+          color: rgba(252, 246, 238, 1);
+          text-shadow:
+            0 0 100px rgba(255, 238, 210, 0.45),
+            0 2px 28px rgba(0, 0, 0, 0.52),
+            0 1px 6px rgba(0, 0, 0, 0.28);
+        }
+
+        /* header glassmorphism — slightly denser for legibility */
+        #hdr.sc {
+          background: rgba(255, 238, 248, 0.66);
+          backdrop-filter: blur(26px) saturate(180%) brightness(101%);
+          -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(101%);
+          box-shadow:
+            0 2px 32px rgba(196, 148, 182, 0.18),
+            inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+          border-bottom-color: rgba(255, 210, 228, 0.48);
+        }
+
+        /* nav links over hero — stronger shadow so letters pop over the photo */
+        .nav-ul a {
+          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.38);
+        }
+
+        /* Zadzwoń button — stronger border, readable text, gold-tinted hover */
+        .hero-btns .btn-o {
+          border: 1.5px solid rgba(255, 255, 255, 0.8);
+          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.32);
+        }
+        .hero-btns .btn-o:hover {
+          background: rgba(255, 255, 255, 0.12);
+          border-color: rgba(201, 168, 76, 0.7);
+          color: rgba(255, 255, 255, 1);
+          text-shadow: none;
+          transform: translateY(-2px);
+        }
+      }
+
+      /* ── Google Reviews CTA block ── */
       .grev-wrap {
         margin-top: 64px;
         position: relative;
@@ -2213,11 +2159,9 @@
         text-align: left;
       }
       .grev-stars {
-        color: transparent;
-        -webkit-text-stroke: 1.8px #a878cc;
-        font-size: 1.5rem;
-        letter-spacing: 6px;
-        line-height: 1;
+        display: flex;
+        gap: 3px;
+        color: #a878cc;
         margin-bottom: 7px;
       }
       .grev-rating {
@@ -2396,7 +2340,7 @@
       }
       @media (max-width: 767px) {
         .grev-btns .btn {
-          width: 86vw;
+          width: 100%;
           max-width: 420px;
           margin-left: auto;
           margin-right: auto;
@@ -2419,95 +2363,152 @@
         }
       }
 
-      /* ============================================================
-         DESKTOP HERO POLISH — depth & readability (min-width: 921px)
-      ============================================================ */
-      @media (min-width: 921px) {
-        /* location label — Salon Urody • Nowogard */
-        .hero-location {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 18px;
-          font-family: "Montserrat", var(--ff-n), sans-serif;
-          font-size: 0.62rem;
-          font-weight: 300;
-          letter-spacing: 0.5em;
-          text-transform: uppercase;
-          color: rgba(224, 191, 146, 0.94);
-          margin-top: 24px;
-          margin-bottom: 36px;
-          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
-          opacity: 0;
-          animation: fu 0.8s 0.15s forwards;
+      /* block is now the whole section: no gap above it */
+      #reviews .grev-wrap {
+        margin-top: 0;
+      }
+      /* Real reviews carousel — pink/lilac to match the block */
+      .rv-carousel {
+        position: relative;
+        margin: 8px 0 36px;
+        text-align: left;
+      }
+      .rv-track {
+        --per: 3;
+        --gap: 18px;
+        display: flex;
+        gap: var(--gap);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        padding: 8px 6px 28px;
+        scroll-padding: 0 6px;
+        outline: none;
+      }
+      .rv-track::-webkit-scrollbar {
+        display: none;
+      }
+      .rv-card {
+        flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+        scroll-snap-align: start;
+        background: rgba(255, 255, 255, 0.66);
+        border: 1px solid rgba(185, 142, 218, 0.26);
+        border-radius: 22px;
+        box-shadow:
+          0 6px 18px rgba(155, 98, 205, 0.09),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        padding: 22px 22px 20px;
+      }
+      .rv-card-top {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-bottom: 8px;
+      }
+      .rv-name {
+        font-family: "Montserrat", var(--ff-n), sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #6b3f8a;
+      }
+      .rv-date {
+        font-size: 0.74rem;
+        color: #a585bb;
+        white-space: nowrap;
+      }
+      .rv-card-stars {
+        display: flex;
+        gap: 2px;
+        color: #c58ad6;
+        margin-bottom: 12px;
+      }
+      .rv-text {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #5c4468;
+        overflow-wrap: anywhere;
+      }
+      .rv-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .rv-arrow {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(170, 125, 212, 0.45);
+        background: rgba(254, 244, 255, 0.7);
+        color: #8a55b5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.26s ease;
+      }
+      .rv-arrow:hover:not(:disabled) {
+        background: linear-gradient(148deg, #f2b0da 0%, #d875c0 50%, #c865b5 100%);
+        border-color: transparent;
+        color: #fff;
+      }
+      .rv-arrow:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .rv-dots {
+        display: flex;
+      }
+      .rv-dot {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .rv-dot::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(176, 144, 208, 0.38);
+        transition: all 0.26s ease;
+      }
+      .rv-dot.act::before {
+        width: 24px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, #eba0d2, #b068c0);
+      }
+      .rv-dot[hidden] {
+        display: none;
+      }
+      .rv-dot.edge::before {
+        width: 5px;
+        height: 5px;
+      }
+      .rv-note {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #9a7aae;
+        margin-top: 4px;
+      }
+      @media (max-width: 959px) {
+        .rv-track {
+          --per: 2;
         }
-        .hero-location::before,
-        .hero-location::after {
-          content: "";
-          flex: 0 0 44px;
-          height: 1px;
-          background: linear-gradient(
-            to var(--dir, right),
-            transparent,
-            rgba(224, 191, 146, 0.5)
-          );
-        }
-        .hero-location::before {
-          --dir: right;
-        }
-        .hero-location::after {
-          --dir: left;
-        }
-
-        /* subtitle prose — soft white lift */
-        .hero-sub {
-          color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* headline top line (Twoje piękno.) — full opacity, crisper shadow */
-        .hero-h1 span {
-          color: rgba(216, 174, 185, 1);
-          text-shadow:
-            0 0 80px rgba(255, 175, 195, 0.22),
-            0 1px 8px rgba(0, 0, 0, 0.38);
-        }
-
-        /* headline bottom line (Nasza pasja.) — cinematic warm glow */
-        .hero-h1 em {
-          color: rgba(252, 246, 238, 1);
-          text-shadow:
-            0 0 100px rgba(255, 238, 210, 0.45),
-            0 2px 28px rgba(0, 0, 0, 0.52),
-            0 1px 6px rgba(0, 0, 0, 0.28);
-        }
-
-        /* header glassmorphism — slightly denser for legibility */
-        #hdr.sc {
-          background: rgba(255, 238, 248, 0.66);
-          backdrop-filter: blur(26px) saturate(180%) brightness(101%);
-          -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(101%);
-          box-shadow:
-            0 2px 32px rgba(196, 148, 182, 0.18),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.55);
-          border-bottom-color: rgba(255, 210, 228, 0.48);
-        }
-
-        /* nav links over hero — stronger shadow so letters pop over the photo */
-        .nav-ul a {
-          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.38);
-        }
-
-        /* Zadzwoń button — stronger border, readable text, gold-tinted hover */
-        .hero-btns .btn-o {
-          border: 1.5px solid rgba(255, 255, 255, 0.8);
-          text-shadow: 0 1px 6px rgba(0, 0, 0, 0.32);
-        }
-        .hero-btns .btn-o:hover {
-          background: rgba(255, 255, 255, 0.12);
-          border-color: rgba(201, 168, 76, 0.7);
-          color: rgba(255, 255, 255, 1);
-          text-shadow: none;
-          transform: translateY(-2px);
+      }
+      @media (max-width: 680px) {
+        .rv-track {
+          --per: 1;
+          --gap: 14px;
         }
       }
     </style>
@@ -3563,134 +3564,6 @@
 ═══════════════════════════════════════════ -->
     <section id="reviews" class="sec">
       <div class="wrap">
-        <div class="sh fi">
-          <span class="sh-tag" data-i18n="rv.tag">Co mówią klientki</span>
-          <div class="sh-line"></div>
-          <h2 class="sh-title" data-i18n="rv.ttl">Opinie</h2>
-          <p class="sh-desc" data-i18n="rv.dsc">
-            Wasze zaufanie to nasza największa nagroda
-          </p>
-        </div>
-        <div class="rev-carousel-wrap">
-          <div class="rev-grid">
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv1">
-                Moje brwi nigdy nie wyglądały tak pięknie! Precyzja i dbałość o
-                każdy detal to coś, co wyróżnia ten salon. Polecam z całego
-                serca!
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">AW</div>
-                <div>
-                  <div class="rev-name">Aleksandra Wiśniewska</div>
-                  <div class="rev-date">Sierpień 2025</div>
-                </div>
-              </div>
-            </div>
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv2">
-                Manicure hybrydowy utrzymał się ponad trzy tygodnie bez żadnych
-                odprysków. Ekipa super miła, atmosfera wyjątkowa. Na pewno
-                wrócę!
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">NK</div>
-                <div>
-                  <div class="rev-name">Natalia Kowalczyk</div>
-                  <div class="rev-date">Lipiec 2025</div>
-                </div>
-              </div>
-            </div>
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv3">
-                Rzęsy 2D wyglądają naturalnie i pięknie. Wykonanie na bardzo
-                wysokim poziomie, a efekt utrzymał się długo. Bardzo polecam!
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">OK</div>
-                <div>
-                  <div class="rev-name">Olena Kovalenko</div>
-                  <div class="rev-date">Czerwiec 2025</div>
-                </div>
-              </div>
-            </div>
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv4">
-                Zdecydowałam się na manicure żelowy i jestem zachwycona
-                rezultatem. Precyzja wykonania i dobór koloru idealny — panie
-                wiedzą, czego chcesz!
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">KN</div>
-                <div>
-                  <div class="rev-name">Katarzyna Nowak</div>
-                  <div class="rev-date">Wrzesień 2025</div>
-                </div>
-              </div>
-            </div>
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv5">
-                Pedicure SPA to czysta przyjemność! Stopy wyglądają jak nowe, a
-                cały zabieg był jak relaks w spa. Cudowne miejsce, ciepłe
-                przyjęcie!
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">IM</div>
-                <div>
-                  <div class="rev-name">Iryna Melnyk</div>
-                  <div class="rev-date">Październik 2025</div>
-                </div>
-              </div>
-            </div>
-            <div class="rev-card fi">
-              <div class="rev-stars">
-                <span>★</span><span>★</span><span>★</span><span>★</span
-                ><span>★</span>
-              </div>
-              <p class="rev-txt" data-i18n="rv6">
-                Rzęsy na metodę 1:1 — delikatne, naturalne i idealnie dopasowane
-                do kształtu moich oczu. Efekt wow! Wróciłam już na drugie
-                uzupełnienie.
-              </p>
-              <div class="rev-auth">
-                <div class="rev-av">MZ</div>
-                <div>
-                  <div class="rev-name">Magdalena Zielińska</div>
-                  <div class="rev-date">Sierpień 2025</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="rev-dots" role="tablist" aria-label="Nawigacja opinii">
-            <button class="rev-dot act" aria-label="Opinia 1"></button>
-            <button class="rev-dot" aria-label="Opinia 2"></button>
-            <button class="rev-dot" aria-label="Opinia 3"></button>
-            <button class="rev-dot" aria-label="Opinia 4"></button>
-            <button class="rev-dot" aria-label="Opinia 5"></button>
-            <button class="rev-dot" aria-label="Opinia 6"></button>
-          </div>
-        </div>
-
         <!-- ── Google Reviews CTA ── -->
         <div class="grev-wrap fi">
           <!-- Google badge -->
@@ -3723,8 +3596,19 @@
               </svg>
             </div>
             <div class="grev-meta">
-              <div class="grev-stars">★★★★★</div>
-              <div class="grev-rating">5.0 · Google Maps</div>
+              <div class="grev-stars" role="img" aria-label="4,9 / 5">
+                <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+                  <defs>
+                    <!-- 4.9: fifth star 90% filled by area = cut at 75% of its width -->
+                    <linearGradient id="grev-part">
+                      <stop offset="75%" stop-color="currentColor" />
+                      <stop offset="75%" stop-color="rgba(168, 120, 204, 0.28)" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="url(#grev-part)" /></svg>
+              </div>
+              <div class="grev-rating">4,9 · Google</div>
             </div>
           </div>
 
@@ -3776,13 +3660,6 @@
             <span class="grev-div-line"></span>
           </div>
 
-          <!-- Body text -->
-          <div class="grev-desc">
-            <p data-i18n="grev.p1">
-              Zobacz, co mówią o nas nasi goście w Google
-            </p>
-          </div>
-
           <!-- Outlined lilac sparkle decorations -->
           <div class="grev-sparkles" aria-hidden="true">
             <svg class="grev-sp" width="20" height="20" viewBox="0 0 24 24">
@@ -3814,6 +3691,102 @@
             </svg>
           </div>
 
+          <!-- Real Google reviews carousel -->
+          <div class="rv-carousel" aria-roledescription="carousel" aria-label="Opinie Google">
+            <div class="rv-track" tabindex="0">
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">norbert klusek</span>
+                  <span class="rv-date" data-i18n="m.nov">Listopad 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Polecam 😊</p>
+              </article>
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">Aneta Labocha</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Gorąco polecam<br />Miło profesjonalna obsługa</p>
+              </article>
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">Artem Sosnich</span>
+                  <span class="rv-date" data-i18n="m.oct">Październik 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Dobry salon<br />Miła obsługa<br />Adekwatna cena</p>
+              </article>
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">Viktoriia Sapronova</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Bardzo miła atmosfera, profesjonalna obsługa i piękny efekt. Z przyjemnością wrócę! ❤️</p>
+              </article>
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">Ewelina Ostrowska</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Włosy pięknie rozjaśnione - odcień blondu taki jaki oczekiwałam,  miła obsługa,  pełen profesjonalizm. Napewno wrócę</p>
+              </article>
+              <article class="rv-card" lang="pl">
+                <div class="rv-card-top">
+                  <span class="rv-name">Uliana Mamchur</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Jestem bardzo zadowolona z salonu piękności! Farbowałam włosy i efekt jest naprawdę wspaniały 😍 Pani, która mnie obsługiwała, była bardzo miła i profesjonalna. Włosy wyglądają pięknie! Na pewno wrócę ponownie ❤️ ...</p>
+              </article>
+              <article class="rv-card" lang="ru">
+                <div class="rv-card-top">
+                  <span class="rv-name">Жанна Шевченко</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Обслуживание на высшем уровне, а цены приятно удивляют</p>
+              </article>
+              <article class="rv-card" lang="ru">
+                <div class="rv-card-top">
+                  <span class="rv-name">Nataliia Zhuravlova</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Прекрасные мастера,рекомендую!</p>
+              </article>
+              <article class="rv-card" lang="ru">
+                <div class="rv-card-top">
+                  <span class="rv-name">Viktoriia Rusina</span>
+                  <span class="rv-date" data-i18n="m.nov">Listopad 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">ДАЙ Бог Вам здоровья и счастья, Волшебницы 💜 ...</p>
+              </article>
+              <article class="rv-card" lang="ru">
+                <div class="rv-card-top">
+                  <span class="rv-name">Анастасия Радченко</span>
+                  <span class="rv-date" data-i18n="m.sep">Wrzesień 2026</span>
+                </div>
+                <div class="rv-card-stars" role="img" aria-label="5/5"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2.5l2.94 6.1 6.56.78-4.84 4.55 1.24 6.57L12 17.27l-5.9 3.23 1.24-6.57L2.5 9.38l6.56-.78z" fill="currentColor" /></svg></div>
+                <p class="rv-text">Была на окрашивании волос у Ольги, все прошло отлично, получила желаемый результат 🥰 😘 ...</p>
+              </article>
+            </div>
+            <div class="rv-controls">
+              <button class="rv-arrow rv-prev" type="button" aria-label="Poprzednie opinie">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div class="rv-dots"></div>
+              <button class="rv-arrow rv-next" type="button" aria-label="Następne opinie">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+            <p class="rv-note" data-i18n="rv.note">Wybrane opinie z Google</p>
+          </div>
+
           <!-- Buttons — stacked full-width -->
           <div class="grev-btns">
             <a
@@ -3822,7 +3795,7 @@
               rel="noopener noreferrer"
               class="btn btn-g"
               data-i18n="grev.see"
-              >Zobacz opinie naszych gości</a
+              >Zobacz opinie w Google</a
             >
             <a
               href="https://g.page/r/CVXEMCy0FeBbEBI/review"
@@ -4268,16 +4241,14 @@
           fr9: "Modelowanie / blowout",
 
           /* reviews */
-          "rv.tag": "Co mówią klientki",
-          "rv.ttl": "Opinie",
-          "rv.dsc": "Wasze zaufanie to nasza największa nagroda",
-          "rv.empty": "Opinie naszych klientek pojawią się tutaj wkrótce ❤️",
-          rv1: "Moje brwi nigdy nie wyglądały tak pięknie! Precyzja i dbałość o każdy detal to coś, co wyróżnia ten salon. Polecam z całego serca!",
-          rv2: "Manicure hybrydowy utrzymał się ponad trzy tygodnie bez żadnych odprysków. Ekipa super miła, atmosfera wyjątkowa. Na pewno wrócę!",
-          rv3: "Rzęsy 2D wyglądają naturalnie i pięknie. Wykonanie na bardzo wysokim poziomie, a efekt utrzymał się długo. Bardzo polecam!",
-          rv4: "Zdecydowałam się na manicure żelowy i jestem zachwycona rezultatem. Precyzja wykonania i dobór koloru idealny — panie wiedzą, czego chcesz!",
-          rv5: "Pedicure SPA to czysta przyjemność! Stopy wyglądają jak nowe, a cały zabieg był jak relaks w spa. Cudowne miejsce, ciepłe przyjęcie!",
-          rv6: "Rzęsy na metodę 1:1 — delikatne, naturalne i idealnie dopasowane do kształtu moich oczu. Efekt wow! Wróciłam już na drugie uzupełnienie.",
+          "grev.ttl": "Opinie naszych gości",
+          "grev.see": "Zobacz opinie w Google",
+          "grev.add": "Zostaw opinię",
+          "grev.foot": "Wasze słowa pomagają innym gościom wybrać nasz salon",
+          "rv.note": "Wybrane opinie z Google",
+          "m.sep": "Wrzesień 2026",
+          "m.oct": "Październik 2026",
+          "m.nov": "Listopad 2026",
 
           /* contact */
           "cn.tag": "Jesteśmy tu dla Ciebie",
@@ -4326,11 +4297,6 @@
           "ft.qrs": "Dziękujemy za każdą opinię",
 
           /* google reviews */
-          "grev.ttl": "Opinie naszych gości",
-          "grev.p1": "Zobacz, co mówią o nas nasi goście w Google",
-          "grev.see": "Zobacz opinie naszych gości",
-          "grev.add": "Zostaw opinię",
-          "grev.foot": "Wasze słowa pomagają innym gościom wybrać nasz salon",
         },
 
         ua: {
@@ -4408,7 +4374,7 @@
             "Пилочки, палички, вкладиші та рукавички — кожна клієнтка отримує нові, ніколи раніше не використані матеріали. Після процедури вони утилізуються.",
           "st3.t": "Сертифіковані дезінфікуючі засоби",
           "st3.d":
-            "Робочі поверхні та шкіра клієнтки дезінфікуються сертифікованими біоцидними препаратами. Ми працюємо відповідно до вимог санепідемслужби.",
+            "Робочі поверхні та шкіра дезінфікуються сертифікованими біоцидними препаратами. Ми працюємо відповідно до вимог санепідемслужби.",
           "st.bar":
             "Ваша безпека — це для нас <strong>обов'язок, а не опція.</strong> Ми інвестуємо в обладнання та процедури, яких більшість салонів не застосовує.",
 
@@ -4478,16 +4444,14 @@
           fr9: "Укладання / blowout",
 
           /* reviews */
-          "rv.tag": "Що кажуть клієнтки",
-          "rv.ttl": "Відгуки",
-          "rv.dsc": "Ваша довіра — наша найбільша нагорода",
-          "rv.empty": "Відгуки наших клієнток з'являться тут незабаром ❤️",
-          rv1: "Мої брови ніколи не виглядали так гарно! Точність і турбота про кожну деталь — це те, що вирізняє цей салон. Щиро рекомендую!",
-          rv2: "Гібридний манікюр протримався понад три тижні без жодних відколів. Команда чудова, атмосфера неповторна. Обов'язково повернусь!",
-          rv3: "Вії 2D виглядають природно і красиво. Виконання на дуже високому рівні, а ефект зберігся довго. Дуже рекомендую!",
-          rv4: "Вирішила зробити гелевий манікюр — захоплена результатом. Точність виконання і підбір кольору ідеальні — майстрині знають, чого ви хочете!",
-          rv5: "СПА-педикюр — суцільне задоволення! Ноги виглядають як нові, а вся процедура — як відпочинок у спа. Чудове місце, тепле прийняття!",
-          rv6: "Вії методом 1:1 — ніжні, природні й ідеально підібрані до форми моїх очей. Ефект wow! Вже повернулась на друге наповнення.",
+          "grev.ttl": "Відгуки наших гостей",
+          "grev.see": "Переглянути відгуки в Google",
+          "grev.add": "Залишити відгук",
+          "grev.foot": "Ваші слова допомагають іншим гостям обрати наш салон",
+          "rv.note": "Вибрані відгуки з Google",
+          "m.sep": "Вересень 2026",
+          "m.oct": "Жовтень 2026",
+          "m.nov": "Листопад 2026",
 
           /* contact */
           "cn.tag": "Ми тут для вас",
@@ -4536,11 +4500,6 @@
           "ft.qrs": "Дякуємо за кожен відгук",
 
           /* google reviews */
-          "grev.ttl": "Відгуки наших гостей",
-          "grev.p1": "Дивіться, що кажуть про нас наші гості в Google",
-          "grev.see": "Переглянути відгуки наших гостей",
-          "grev.add": "Залишити відгук",
-          "grev.foot": "Ваші слова допомагають іншим гостям обрати наш салон",
         },
       };
 
@@ -4699,77 +4658,74 @@
         } catch (e) {}
         if (saved === "ua") setLang("ua");
       })();
-
-      /* ──────────────────────────────────────────────
-   Review carousel — touch swipe + dot navigation
-────────────────────────────────────────────── */
+      /* Reviews carousel: native scroll + snap (touch swipe), arrows, dots. No autoplay. */
       (function () {
-        var grid = document.querySelector(".rev-grid");
-        var dots = document.querySelectorAll(".rev-dot");
-        if (!grid || !dots.length) return;
+        var track = document.querySelector(".rv-track");
+        if (!track) return;
+        var cards = track.querySelectorAll(".rv-card");
+        var dotsBox = document.querySelector(".rv-dots");
+        var prev = document.querySelector(".rv-prev");
+        var next = document.querySelector(".rv-next");
+        var pages = 1;
+        var per = 1;
 
-        var total = dots.length;
-        var cur = 0;
-
-        function goTo(i) {
-          cur = ((i % total) + total) % total;
-          if (window.innerWidth < 768) {
-            grid.style.transform = "translateX(-" + cur * 100 + "%)";
-          } else {
-            grid.style.transform = "";
-          }
-          dots.forEach(function (d, idx) {
-            d.classList.toggle("act", idx === cur);
-          });
+        function step() {
+          return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
         }
-
-        /* Touch swipe */
-        var startX = 0;
-        var startY = 0;
-        var axisLocked = false;
-
-        grid.addEventListener(
-          "touchstart",
-          function (e) {
-            startX = e.touches[0].clientX;
-            startY = e.touches[0].clientY;
-            axisLocked = false;
-          },
-          { passive: true },
-        );
-
-        grid.addEventListener(
-          "touchmove",
-          function (e) {
-            if (axisLocked) return;
-            var dx = Math.abs(e.touches[0].clientX - startX);
-            var dy = Math.abs(e.touches[0].clientY - startY);
-            if (dy > dx) axisLocked = true;
-          },
-          { passive: true },
-        );
-
-        grid.addEventListener(
-          "touchend",
-          function (e) {
-            if (axisLocked || window.innerWidth >= 768) return;
-            var dx = e.changedTouches[0].clientX - startX;
-            if (Math.abs(dx) > 42) goTo(dx < 0 ? cur + 1 : cur - 1);
-          },
-          { passive: true },
-        );
-
-        dots.forEach(function (d, i) {
-          d.addEventListener("click", function () {
-            goTo(i);
+        function current() {
+          var max = track.scrollWidth - track.clientWidth;
+          if (track.scrollLeft >= max - 4) return pages - 1;
+          return Math.min(pages - 1, Math.round(track.scrollLeft / (step() * per)));
+        }
+        function update() {
+          var cur = current();
+          /* only as many 44px dots as fit next to the arrows; the window follows the current page */
+          var room = dotsBox.parentNode.clientWidth - 2 * 44 - 2 * 8; /* arrows + gaps */
+          var fit = Math.max(3, Math.min(pages, Math.floor(room / 44)));
+          var start = Math.max(0, Math.min(pages - fit, cur - Math.floor(fit / 2)));
+          dotsBox.querySelectorAll(".rv-dot").forEach(function (d, i) {
+            d.classList.toggle("act", i === cur);
+            d.setAttribute("aria-current", i === cur ? "true" : "false");
+            d.hidden = i < start || i >= start + fit;
+            d.classList.toggle(
+              "edge",
+              (i === start && start > 0) || (i === start + fit - 1 && start + fit < pages)
+            );
           });
+          prev.disabled = track.scrollLeft <= 4;
+          next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+        }
+        function goTo(p) {
+          p = Math.max(0, Math.min(pages - 1, p));
+          track.scrollTo({ left: p * per * step() });
+        }
+        function build() {
+          per = Math.max(1, Math.round(track.clientWidth / step()));
+          pages = Math.max(1, Math.ceil(cards.length / per));
+          dotsBox.innerHTML = "";
+          for (var i = 0; i < pages; i++) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "rv-dot";
+            b.setAttribute("aria-label", (i + 1) + " / " + pages);
+            b.addEventListener("click", goTo.bind(null, i));
+            dotsBox.appendChild(b);
+          }
+          update();
+        }
+        prev.addEventListener("click", function () { goTo(current() - 1); });
+        next.addEventListener("click", function () { goTo(current() + 1); });
+        track.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); }
         });
-
-        window.addEventListener("resize", function () {
-          goTo(cur);
-        });
-
-        goTo(0);
+        var t;
+        track.addEventListener("scroll", function () {
+          clearTimeout(t);
+          t = setTimeout(update, 60);
+        }, { passive: true });
+        window.addEventListener("resize", build);
+        build();
       })();
     </script>
 
