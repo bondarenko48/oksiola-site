@@ -267,8 +267,8 @@
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.9);
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+        color: var(--text);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
         transition:
           color 0.3s,
           text-shadow 0.3s;
@@ -287,8 +287,7 @@
         transition: transform 0.3s;
       }
       .nav-ul a:hover {
-        color: var(--gold-lt);
-        text-shadow: none;
+        color: var(--gold-dk);
       }
       .nav-ul a:hover::after {
         transform: scaleX(1);
@@ -298,7 +297,7 @@
         text-shadow: none;
       }
       #hdr.sc .nav-ul a:hover {
-        color: var(--gold);
+        color: var(--gold-dk);
       }
 
       /* right side */
@@ -318,7 +317,8 @@
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.1em;
-        color: rgba(255, 255, 255, 0.75);
+        color: var(--text);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
         padding: 5px 9px;
         border-radius: 4px;
         transition:
@@ -326,25 +326,30 @@
           background 0.3s;
       }
       .ls-btn.act {
-        color: var(--gold-lt);
-        background: rgba(255, 255, 255, 0.12);
+        color: var(--dark);
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 0 0 1px rgba(158, 123, 40, 0.45);
       }
       .ls-btn:hover {
-        color: rgba(255, 255, 255, 0.98);
+        color: var(--dark);
       }
       .ls-sep {
-        color: rgba(255, 255, 255, 0.3);
+        color: rgba(59, 45, 26, 0.4);
         font-size: 0.8rem;
       }
       #hdr.sc .ls-btn {
         color: var(--muted);
+        text-shadow: none;
       }
       #hdr.sc .ls-btn.act {
-        color: var(--gold);
-        background: rgba(201, 168, 76, 0.15);
+        color: var(--dark);
+        background: rgba(201, 168, 76, 0.22);
+      }
+      #hdr.sc .ls-btn:hover {
+        color: var(--dark);
       }
       #hdr.sc .ls-sep {
-        color: var(--beige-mid);
+        color: rgba(59, 45, 26, 0.4);
       }
 
       /* hamburger */
@@ -358,7 +363,8 @@
       .hbg span {
         display: block;
         height: 1.5px;
-        background: rgba(255, 255, 255, 0.9);
+        background: var(--dark);
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
         transition: var(--tr);
         border-radius: 2px;
       }
@@ -408,7 +414,7 @@
         display: block;
       }
       #mnav .nav-ul a:hover {
-        color: var(--gold);
+        color: var(--gold-dk);
         background: rgba(255, 230, 242, 0.45);
       }
       #mnav .nav-ul a::after {
@@ -1847,7 +1853,7 @@
         white-space: nowrap;
       }
       .nav-sub li a:hover {
-        color: var(--gold) !important;
+        color: var(--gold-dk) !important;
         background: rgba(201, 168, 76, 0.07);
         padding-left: 24px;
       }
@@ -2176,9 +2182,9 @@
           border-bottom-color: rgba(255, 210, 228, 0.48);
         }
 
-        /* nav links over hero — stronger shadow so letters pop over the photo */
+        /* nav links over hero — light halo so dark letters stay readable over the light photo */
         .nav-ul a {
-          text-shadow: 0 1px 8px rgba(0, 0, 0, 0.38);
+          text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
         }
 
         /* Zadzwoń button — stronger border, readable text, gold-tinted hover */
@@ -2636,12 +2642,35 @@
         "url": "https://oksiola.pl",
         "image": "https://oksiola.pl/images/hero.webp",
         "description": "Oksi&Ola to salon urody w Nowogardzie. Fryzjer damski i męski, manicure, pedicure, rzęsy, pielęgnacja i regeneracja włosów.",
+        "telephone": "+48732723765",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "ul. 5 Marca 10",
+          "postalCode": "72-200",
           "addressLocality": "Nowogard",
           "addressRegion": "Zachodniopomorskie",
           "addressCountry": "PL"
         },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "15:00"
+          }
+        ],
         "areaServed": {
           "@type": "City",
           "name": "Nowogard"
